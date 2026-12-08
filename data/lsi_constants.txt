@@ -1,0 +1,9 @@
+(i,ii) K=16 m=8 lengths=(3, 3, 2, 4): brute force 0.122103827161, identity (8) via DP 0.122103827161
+(i,ii) K=17 m=9 lengths=(2, 4, 3, 3): brute force 0.271249327451, identity (8) via DP 0.271249327451
+(i,ii) K=18 m=8 lengths=(5, 2, 4, 3): brute force 0.186490548434, identity (8) via DP 0.186490548434
+(i,ii) K=15 m=6 lengths=(4, 4, 4): brute force 0.189153080789, identity (8) via DP 0.189153080789
+(iii) m in [8,3000), K = 1025 m^3 (s increases with K, so K = 1025 m^3 is the worst case): min s = 52479.6 at m = 8
+(iii) max over m of sum_j a_j^2 / m^3 = 0.01953 (proof uses <= 1/10)
+(iii) max collision bound 2(k+1)/(k(s-1)) = 0.000048 (< 1/128 = 0.007812)
+(iii) at least half of j in 1..k have a_j >= k/4, for all k < 5000: True
+(iii) sum_j a_j^{-2} < 4 for all m in [8,3000): True

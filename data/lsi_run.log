@@ -1,0 +1,51 @@
+(i,ii) K=16 m=8 lengths=(3, 3, 2, 4): brute force 0.122103827161, identity (8) via DP 0.122103827161
+(i,ii) K=17 m=9 lengths=(2, 4, 3, 3): brute force 0.271249327451, identity (8) via DP 0.271249327451
+(i,ii) K=18 m=8 lengths=(5, 2, 4, 3): brute force 0.186490548434, identity (8) via DP 0.186490548434
+(i,ii) K=15 m=6 lengths=(4, 4, 4): brute force 0.189153080789, identity (8) via DP 0.189153080789
+{'m': 8, 'k': 4, 'K': 524800, 's': '52479.6', 'quotient': '1.953089e-01', 'quotient_times_k2': '3.1249', 'support_entropy': '45.2565', 'B_lower': '2.3172e+02', 'B_upper': '1.2311e+03', 'B_lower_over_m3logKm': '0.0408'}
+{'m': 9, 'k': 4, 'K': 747225, 's': '74722.0', 'quotient': '1.953096e-01', 'quotient_times_k2': '3.1250', 'support_entropy': '57.9968', 'B_lower': '2.9695e+02', 'B_upper': '1.7113e+03', 'B_lower_over_m3logKm': '0.0360'}
+{'m': 10, 'k': 5, 'K': 1025000, 's': '53947.1', 'quotient': '1.655244e-01', 'quotient_times_k2': '4.1381', 'support_entropy': '58.8841', 'B_lower': '3.5574e+02', 'B_upper': '2.3068e+03', 'B_lower_over_m3logKm': '0.0308'}
+{'m': 11, 'k': 5, 'K': 1364275, 's': '71803.6', 'quotient': '1.655252e-01', 'quotient_times_k2': '4.1381', 'support_entropy': '72.0420', 'B_lower': '4.3523e+02', 'B_upper': '3.0311e+03', 'B_lower_over_m3logKm': '0.0279'}
+{'m': 12, 'k': 6, 'K': 1771200, 's': '63256.9', 'quotient': '1.272799e-01', 'quotient_times_k2': '4.5821', 'support_entropy': '72.9150', 'B_lower': '5.7287e+02', 'B_upper': '3.8977e+03', 'B_lower_over_m3logKm': '0.0279'}
+{'m': 13, 'k': 6, 'K': 2251925, 's': '80425.6', 'quotient': '1.272800e-01', 'quotient_times_k2': '4.5821', 'support_entropy': '86.4181', 'B_lower': '6.7896e+02', 'B_upper': '4.9203e+03', 'B_lower_over_m3logKm': '0.0256'}
+{'m': 14, 'k': 7, 'K': 2812600, 's': '63922.6', 'quotient': '1.108904e-01', 'quotient_times_k2': '5.4336', 'support_entropy': '87.2813', 'B_lower': '7.8710e+02', 'B_upper': '6.1129e+03', 'B_lower_over_m3logKm': '0.0235'}
+{'m': 15, 'k': 7, 'K': 3459375, 's': '78622.0', 'quotient': '1.108906e-01', 'quotient_times_k2': '5.4336', 'support_entropy': '101.0787', 'B_lower': '9.1152e+02', 'B_upper': '7.4893e+03', 'B_lower_over_m3logKm': '0.0219'}
+{'m': 16, 'k': 8, 'K': 4198400, 's': '69973.2', 'quotient': '8.922514e-02', 'quotient_times_k2': '5.7104', 'support_entropy': '101.9344', 'B_lower': '1.1424e+03', 'B_upper': '9.0636e+03', 'B_lower_over_m3logKm': '0.0224'}
+{'m': 17, 'k': 8, 'K': 5035825, 's': '83930.3', 'quotient': '8.922521e-02', 'quotient_times_k2': '5.7104', 'support_entropy': '115.9883', 'B_lower': '1.3000e+03', 'B_upper': '1.0850e+04', 'B_lower_over_m3logKm': '0.0210'}
+{'m': 18, 'k': 9, 'K': 5977800, 's': '70327.0', 'quotient': '7.930373e-02', 'quotient_times_k2': '6.4236', 'support_entropy': '116.8384', 'B_lower': '1.4733e+03', 'B_upper': '1.2863e+04', 'B_lower_over_m3logKm': '0.0199'}
+{'m': 19, 'k': 9, 'K': 7030475, 's': '82711.4', 'quotient': '7.930373e-02', 'quotient_times_k2': '6.4236', 'support_entropy': '131.1196', 'B_lower': '1.6534e+03', 'B_upper': '1.5117e+04', 'B_lower_over_m3logKm': '0.0188'}
+{'m': 20, 'k': 10, 'K': 8200000, 's': '74545.4', 'quotient': '6.589820e-02', 'quotient_times_k2': '6.5898', 'support_entropy': '131.9652', 'B_lower': '2.0026e+03', 'B_upper': '1.7627e+04', 'B_lower_over_m3logKm': '0.0194'}
+{'m': 21, 'k': 10, 'K': 9492525, 's': '86295.6', 'quotient': '6.589824e-02', 'quotient_times_k2': '6.5898', 'support_entropy': '146.4504', 'B_lower': '2.2224e+03', 'B_upper': '2.0406e+04', 'B_lower_over_m3logKm': '0.0184'}
+{'m': 22, 'k': 11, 'K': 10914200, 's': '74754.7', 'quotient': '5.946207e-02', 'quotient_times_k2': '7.1949', 'support_entropy': '147.2924', 'B_lower': '2.4771e+03', 'B_upper': '2.3470e+04', 'B_lower_over_m3logKm': '0.0177'}
+{'m': 23, 'k': 11, 'K': 12471175, 's': '85418.9', 'quotient': '5.946212e-02', 'quotient_times_k2': '7.1949', 'support_entropy': '161.9628', 'B_lower': '2.7238e+03', 'B_upper': '2.6834e+04', 'B_lower_over_m3logKm': '0.0170'}
+{'m': 24, 'k': 12, 'K': 14169600, 's': '77854.9', 'quotient': '5.060948e-02', 'quotient_times_k2': '7.2878', 'support_entropy': '162.8018', 'B_lower': '3.2168e+03', 'B_upper': '3.0511e+04', 'B_lower_over_m3logKm': '0.0175'}
+{'m': 25, 'k': 12, 'K': 16015625, 's': '87997.9', 'quotient': '5.060951e-02', 'quotient_times_k2': '7.2878', 'support_entropy': '177.6416', 'B_lower': '3.5100e+03', 'B_upper': '3.4518e+04', 'B_lower_over_m3logKm': '0.0168'}
+{'m': 26, 'k': 13, 'K': 18015400, 's': '77988.7', 'quotient': '4.620794e-02', 'quotient_times_k2': '7.8091', 'support_entropy': '178.4780', 'B_lower': '3.8625e+03', 'B_upper': '3.8869e+04', 'B_lower_over_m3logKm': '0.0163'}
+{'m': 27, 'k': 13, 'K': 20175075, 's': '87337.9', 'quotient': '4.620798e-02', 'quotient_times_k2': '7.8091', 'support_entropy': '193.4740', 'B_lower': '4.1870e+03', 'B_upper': '4.3579e+04', 'B_lower_over_m3logKm': '0.0157'}
+{'m': 28, 'k': 14, 'K': 22500800, 's': '80359.9', 'quotient': '4.006369e-02', 'quotient_times_k2': '7.8525', 'support_entropy': '194.3083', 'B_lower': '4.8500e+03', 'B_upper': '4.8664e+04', 'B_lower_over_m3logKm': '0.0162'}
+{'m': 29, 'k': 14, 'K': 24998725, 's': '89281.1', 'quotient': '4.006369e-02', 'quotient_times_k2': '7.8525', 'support_entropy': '209.4492', 'B_lower': '5.2279e+03', 'B_upper': '5.4138e+04', 'B_lower_over_m3logKm': '0.0157'}
+{'m': 30, 'k': 15, 'K': 27675000, 's': '80450.5', 'quotient': '3.692567e-02', 'quotient_times_k2': '8.3083', 'support_entropy': '210.2816', 'B_lower': '5.6947e+03', 'B_upper': '6.0017e+04', 'B_lower_over_m3logKm': '0.0154'}
+{'m': 31, 'k': 15, 'K': 30535775, 's': '88766.7', 'quotient': '3.692569e-02', 'quotient_times_k2': '8.3083', 'support_entropy': '225.5576', 'B_lower': '6.1084e+03', 'B_upper': '6.6315e+04', 'B_lower_over_m3logKm': '0.0149'}
+{'m': 32, 'k': 16, 'K': 33587200, 's': '82321.5', 'quotient': '3.249060e-02', 'quotient_times_k2': '8.3176', 'support_entropy': '226.3884', 'B_lower': '6.9678e+03', 'B_upper': '7.3049e+04', 'B_lower_over_m3logKm': '0.0153'}
+{'m': 33, 'k': 16, 'K': 36835425, 's': '90282.9', 'quotient': '3.249061e-02', 'quotient_times_k2': '8.3176', 'support_entropy': '241.7909', 'B_lower': '7.4419e+03', 'B_upper': '8.0234e+04', 'B_lower_over_m3logKm': '0.0149'}
+{'m': 34, 'k': 17, 'K': 40286600, 's': '82385.7', 'quotient': '3.017698e-02', 'quotient_times_k2': '8.7211', 'support_entropy': '242.6202', 'B_lower': '8.0399e+03', 'B_upper': '8.7885e+04', 'B_lower_over_m3logKm': '0.0146'}
+{'m': 35, 'k': 17, 'K': 43946875, 's': '89870.9', 'quotient': '3.017699e-02', 'quotient_times_k2': '8.7211', 'support_entropy': '258.1418', 'B_lower': '8.5543e+03', 'B_upper': '9.6017e+04', 'B_lower_over_m3logKm': '0.0142'}
+{'m': 36, 'k': 18, 'K': 47822400, 's': '83898.9', 'quotient': '2.687260e-02', 'quotient_times_k2': '8.7067', 'support_entropy': '258.9698', 'B_lower': '9.6369e+03', 'B_upper': '1.0465e+05', 'B_lower_over_m3logKm': '0.0146'}
+{'m': 37, 'k': 18, 'K': 51919325, 's': '91086.5', 'quotient': '2.687260e-02', 'quotient_times_k2': '8.7067', 'support_entropy': '274.6037', 'B_lower': '1.0219e+04', 'B_upper': '1.1379e+05', 'B_lower_over_m3logKm': '0.0143'}
+{'m': 38, 'k': 19, 'K': 56243800, 's': '83945.9', 'quotient': '2.511897e-02', 'quotient_times_k2': '9.0679', 'support_entropy': '275.4306', 'B_lower': '1.0965e+04', 'B_upper': '1.2346e+05', 'B_lower_over_m3logKm': '0.0141'}
+{'m': 39, 'k': 19, 'K': 60801975, 's': '90749.2', 'quotient': '2.511897e-02', 'quotient_times_k2': '9.0679', 'support_entropy': '291.1708', 'B_lower': '1.1592e+04', 'B_upper': '1.3368e+05', 'B_lower_over_m3logKm': '0.0137'}
+{'m': 40, 'k': 20, 'K': 65600000, 's': '85194.8', 'quotient': '2.259190e-02', 'quotient_times_k2': '9.0368', 'support_entropy': '291.9967', 'B_lower': '1.2925e+04', 'B_upper': '1.4445e+05', 'B_lower_over_m3logKm': '0.0141'}
+{'m': 48, 'k': 24, 'K': 113356800, 's': '87197.5', 'quotient': '1.660717e-02', 'quotient_times_k2': '9.5657', 'support_entropy': '359.2160', 'B_lower': '2.1630e+04', 'B_upper': '2.5272e+05', 'B_lower_over_m3logKm': '0.0133'}
+{'m': 56, 'k': 28, 'K': 180006400, 's': '88673.1', 'quotient': '1.271753e-02', 'quotient_times_k2': '9.9705', 'support_entropy': '427.7750', 'B_lower': '3.3637e+04', 'B_upper': '4.0602e+05', 'B_lower_over_m3logKm': '0.0128'}
+{'m': 64, 'k': 32, 'K': 268697600, 's': '89805.3', 'quotient': '1.004890e-02', 'quotient_times_k2': '10.2901', 'support_entropy': '497.4809', 'B_lower': '4.9506e+04', 'B_upper': '6.1267e+05', 'B_lower_over_m3logKm': '0.0124'}
+{'m': 80, 'k': 40, 'K': 524800000, 's': '91428.6', 'quotient': '6.726225e-03', 'quotient_times_k2': '10.7620', 'support_entropy': '639.7886', 'B_lower': '9.5119e+04', 'B_upper': '1.2200e+06', 'B_lower_over_m3logKm': '0.0118'}
+{'m': 96, 'k': 48, 'K': 906854400, 's': '92536.2', 'quotient': '4.814880e-03', 'quotient_times_k2': '11.0935', 'support_entropy': '785.3182', 'B_lower': '1.6310e+05', 'B_upper': '2.1435e+06', 'B_lower_over_m3logKm': '0.0115'}
+{'m': 128, 'k': 64, 'K': 2149580800, 's': '93950.2', 'quotient': '2.814510e-03', 'quotient_times_k2': '11.5282', 'support_entropy': '1084.0292', 'B_lower': '3.8516e+05', 'B_upper': '5.2215e+06', 'B_lower_over_m3logKm': '0.0110'}
+{'m': 160, 'k': 80, 'K': 4198400000, 's': '94814.8', 'quotient': '1.843832e-03', 'quotient_times_k2': '11.8005', 'support_entropy': '1390.8258', 'B_lower': '7.5431e+05', 'B_upper': '1.0422e+07', 'B_lower_over_m3logKm': '0.0108'}
+{'m': 200, 'k': 100, 'K': 8200000000, 's': '95515.4', 'quotient': '1.202484e-03', 'quotient_times_k2': '12.0248', 'support_entropy': '1783.2474', 'B_lower': '1.4830e+06', 'B_upper': '2.0809e+07', 'B_lower_over_m3logKm': '0.0106'}
+(iii) m in [8,3000), K = 1025 m^3 (s increases with K, so K = 1025 m^3 is the worst case): min s = 52479.6 at m = 8
+(iii) max over m of sum_j a_j^2 / m^3 = 0.01953 (proof uses <= 1/10)
+(iii) max collision bound 2(k+1)/(k(s-1)) = 0.000048 (< 1/128 = 0.007812)
+(iii) at least half of j in 1..k have a_j >= k/4, for all k < 5000: True
+(iii) sum_j a_j^{-2} < 4 for all m in [8,3000): True
+lsi checks passed

@@ -1,0 +1,7 @@
+# The relaxation time of the Aldous--Fill particle process on the circle is Theta(m^3)
+
+Yitzchak Shmalo
+
+Place m indistinguishable balls in K>m boxes arranged in a circle, at most one ball per box. At each step a uniform box is chosen; if it is empty, the nearest ball in a uniformly chosen direction moves into it. Aldous and Fill asked for bounds on the mixing parameters tau_1 and tau_2 of this chain that do not depend on K, and conjectured tau_2=Theta(m^3) and tau_1=O(m^3log m). We prove the first conjecture in a sharper form: for fixed m the relaxation time is nonincreasing in K, its maximum over K equals (m+1)/(1-cos(2pi/(m+1))) and is attained at K=m+1, and it is at least m(m+1)(m+2)/(4pi^2) for every K. For the second we prove the mixing time bound O(m^3log^2 m) uniformly in K, against the bound O(m^10) quoted by Aldous and Fill from earlier work, and the conjectured order O(m^3log m) when K=O(m) and, for every K, when the distance to equilibrium is averaged over a stationary starting configuration. The worst-start bound O(m^3log m) for K >> m remains open; we show that the ordinary log-Sobolev constant is of order m^3log(K/m) when K >= 1025m^3, so the entropy argument behind our general bound cannot by itself remove the extra logarithm.
+
+`main.tex` and `main.pdf` are the paper. The scripts in `code/` (`README.md`, `chain.py`, `check_coupling.py`, `check_identities.py`, `check_lsi_trial.py`, `check_spectra.py`) produce the files in `data/`; each remark in the paper that quotes a number names the script behind it.

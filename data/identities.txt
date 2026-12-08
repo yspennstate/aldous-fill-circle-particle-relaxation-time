@@ -1,0 +1,21 @@
+(a) Dirichlet representations: max abs error 2.78e-16
+(b) K(m+1)(I-Q)F_R = j(K-j+1)F_R - (m-j+1) sum_i F_{R-i}: exact for (K,m) in (7,3),(8,4),(9,2),(6,5), all R, all A
+(c,d) K=9 m=3 N=5: identity error 2.22e-16; E_S Var(f|S)/Var f = 0.897931 >= 0.600000
+(c,d) K=10 m=4 N=7: identity error 2.22e-16; E_S Var(f|S)/Var f = 0.980209 >= 0.714286
+(c,d) K=11 m=2 N=4: identity error 2.22e-16; E_S Var(f|S)/Var f = 0.846306 >= 0.611111
+(c,d) K=9 m=3 N=8: identity error 1.11e-16; E_S Var(f|S)/Var f = 0.995326 >= 0.937500
+(c,d) K=10 m=5 N=6: identity error 5.55e-17; E_S Var(f|S)/Var f = 0.861620 >= 0.333333
+(c,d) K=12 m=3 N=4: identity error 2.22e-16; E_S Var(f|S)/Var f = 0.750438 >= 0.333333
+(d) one-site indicator, K=10 m=3 N=6: ratio 0.7142857143, bound 0.7142857143
+(e) K=8 m=3: |pi F| + |pi|F|^2 - m(K-m)/(K-1)| = 1.7e-16; |E_P(F) - q E[1-cos]| = 0.0e+00
+(e) K=9 m=4: |pi F| + |pi|F|^2 - m(K-m)/(K-1)| = 4.1e-16; |E_P(F) - q E[1-cos]| = 0.0e+00
+(e) K=7 m=2: |pi F| + |pi|F|^2 - m(K-m)/(K-1)| = 4.7e-16; |E_P(F) - q E[1-cos]| = 1.1e-16
+(e) K=11 m=5: |pi F| + |pi|F|^2 - m(K-m)/(K-1)| = 2.9e-16; |E_P(F) - q E[1-cos]| = 0.0e+00
+(e) K=10 m=1: |pi F| + |pi|F|^2 - m(K-m)/(K-1)| = 3.3e-17; |E_P(F) - q E[1-cos]| = 0.0e+00
+(e) E D = K/(m+1), E D^2 = K(2K-m)/((m+1)(m+2)), E D(D-1) = 2K(K-m-1)/((m+1)(m+2)): exact for all 1 <= m < K <= 29
+(f) K=7 m=2: 2K P == sum of 7 clique all-ones matrices + m I exactly: True
+(f) K=8 m=3: 2K P == sum of 48 clique all-ones matrices + m I exactly: True
+(f) K=9 m=4: 2K P == sum of 189 clique all-ones matrices + m I exactly: True
+(f) K=6 m=5: 2K P == sum of 24 clique all-ones matrices + m I exactly: True
+(f) K=10 m=3: 2K P == sum of 80 clique all-ones matrices + m I exactly: True
+(f) K=8 m=2: 2K P == sum of 8 clique all-ones matrices + m I exactly: True

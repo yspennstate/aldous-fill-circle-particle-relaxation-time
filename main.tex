@@ -1,0 +1,499 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\trel}{t_{\mathrm{rel}}}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+
+\title[Relaxation of the Aldous--Fill particle process on the circle]{The relaxation time of the Aldous--Fill particle process on the circle is $\Theta(m^3)$}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Place $m$ indistinguishable balls in $K>m$ boxes arranged in a circle, at most one ball per box. At each step a uniform box is chosen; if it is empty, the nearest ball in a uniformly chosen direction moves into it. Aldous and Fill asked for bounds on the mixing parameters $\tau_1$ and $\tau_2$ of this chain that do not depend on $K$, and conjectured $\tau_2=\Theta(m^3)$ and $\tau_1=O(m^3\log m)$. We prove the first conjecture in a sharper form: for fixed $m$ the relaxation time is nonincreasing in $K$, its maximum over $K$ equals $(m+1)/(1-\cos(2\pi/(m+1)))$ and is attained at $K=m+1$, and it is at least $m(m+1)(m+2)/(4\pi^2)$ for every $K$. For the second we prove the mixing time bound $O(m^3\log^2 m)$ uniformly in $K$, against the bound $O(m^{10})$ quoted by Aldous and Fill from earlier work, and the conjectured order $O(m^3\log m)$ when $K=O(m)$ and, for every $K$, when the distance to equilibrium is averaged over a stationary starting configuration. The worst-start bound $O(m^3\log m)$ for $K\gg m$ remains open; we show that the ordinary log-Sobolev constant is of order $m^3\log(K/m)$ when $K\ge1025m^3$, so the entropy argument behind our general bound cannot by itself remove the extra logarithm.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Fix integers $K>m\ge1$ and identify the boxes with $\mathbb Z_K=\{0,1,\dots,K-1\}$ in its cyclic order. The state space $\Omega_{K,m}$ is the set of $m$-subsets of $\mathbb Z_K$ (the occupied boxes). One step of the chain $P=P_{K,m}$ from $A\in\Omega_{K,m}$ is: choose $y\in\mathbb Z_K$ uniformly; if $y\in A$, stay; otherwise choose a direction $\varepsilon\in\{+1,-1\}$ with probability $\frac12$ each, let $x$ be the first element of $A$ met from $y$ in direction $\varepsilon$, and move to $A\setminus\{x\}\cup\{y\}$. This is the chain of Aldous and Fill~\cite[Chapter~14, Example~14.32]{AF}. The reverse of a move $A\to A\setminus\{x\}\cup\{y\}$ is a move of the same probability (from $x$ in direction $-\varepsilon$ the first ball is the one now at $y$), so $P$ is symmetric and its stationary law $\pi=\pi_{K,m}$ is uniform. Aldous and Fill note that as $K\to\infty$ the chain has a limit with $m$ particles on the continuous circle, ask for bounds on $\tau_1$ and $\tau_2$ that do not depend on $K$, and write: ``It is natural to conjecture $\tau_2=\Theta(m^3)$ and $\tau_1=O(m^3\log m)$.'' We prove the first conjecture, in a sharper form, and make partial progress on the second: we prove it up to a factor $\log m$ in general, and in full when $K=O(m)$ or when the start is averaged over the stationary law.
+
+We work with the discrete-time chain. Write $1=\lambda_1>\lambda_2\ge\dots$ for the eigenvalues of $P$, $\trel(K,m)=1/(1-\lambda_2)$,
+\[
+ d_{K,m}(t)=\max_{A}\|P^t(A,\cdot)-\pi\|_{\TV},\qquad d^{\rm av}_{K,m}(t)=\sum_A\pi(A)\,\|P^t(A,\cdot)-\pi\|_{\TV},
+\]
+and $t_{\rm mix}(\epsilon)=\min\{t:d_{K,m}(t)\le\epsilon\}$, $t^{\rm av}_{\rm mix}(\epsilon)=\min\{t:d^{\rm av}_{K,m}(t)\le\epsilon\}$. In $d^{\rm av}$ the total variation distance is computed for each start and then averaged; it is not the distance of the stationary start, which is zero. In the notation of~\cite{AF}, $\tau_2=(1-\lambda_2)^{-1}=\trel$ for a discrete-time chain~\cite[Chapter~4, Section~4.4]{AF}, while $\tau_1=\min\{t:\bar d(t)\le e^{-1}\}$ is defined through the continuized chain, $\bar d(t)$ being the largest total variation distance between the laws at time $t$ from two starting states~\cite[Chapter~4, (4.11)]{AF}.
+
+\begin{theorem}\label{thm:relax}
+Let $m\ge1$.
+\begin{enumerate}
+\item[(a)] $K\mapsto\trel(K,m)$ is nonincreasing on $K>m$.
+\item[(b)] For every $K>m$,
+\[
+ \frac{m(m+1)(m+2)\,K^2}{2\pi^2(K-1)(2K-m)}\ \le\ \trel(K,m)\ \le\ \frac{m+1}{1-\cos(2\pi/(m+1))},
+\]
+and the upper bound is an equality at $K=m+1$. Hence $\max_{K>m}\trel(K,m)=(m+1)/(1-\cos(2\pi/(m+1)))$.
+\item[(c)] $m(m+1)(m+2)/(4\pi^2)\le\trel(K,m)\le(m+1)^3/8$ for all $K>m$, and $\trel(K,m)\sim m^3/(2\pi^2)$ when $m\to\infty$ and $m/K\to1$.
+\item[(d)] All eigenvalues of $P_{K,m}$ lie in $[0,1]$, so $\trel$ is also the absolute relaxation time.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:mix}
+For every $\epsilon\in(0,1)$ there is $C_\epsilon<\infty$ such that, for all $K>m\ge1$:
+\begin{enumerate}
+\item[(a)] $t_{\rm mix}(\epsilon)\le C_\epsilon\,m^3\log^2(2m)$;
+\item[(b)] $t^{\rm av}_{\rm mix}(\epsilon)\le C_\epsilon\,m^3\log(2m)$.
+\end{enumerate}
+For every $C_0\ge1$ there is $C_{\epsilon,C_0}<\infty$ such that $t_{\rm mix}(\epsilon)\le C_{\epsilon,C_0}\,m^3\log(2m)$ whenever $m<K\le C_0m$.
+\end{theorem}
+
+\begin{corollary}\label{cor:AF}
+In the units of~\cite{AF}, $m(m+1)(m+2)/(4\pi^2)\le\tau_2\le(m+1)^3/8$ for all $K>m$, and there are absolute constants $C$, and for each $C_0$ a constant $C'_{C_0}$, with $\tau_1\le C m^3\log^2(2m)$ for all $K>m$ and $\tau_1\le C'_{C_0}m^3\log(2m)$ for $K\le C_0m$.
+\end{corollary}
+
+Let $B(K,m)$ be the best constant in the log-Sobolev inequality $\Ent_\pi(g^2)\le B\,\cE_P(g)$, where $\cE_P$ is the Dirichlet form of $P$ (Section~\ref{sec:extra}) and $\Ent_\pi(h)=\pi(h\log h)-\pi(h)\log\pi(h)$.
+
+\begin{theorem}\label{thm:lsi}
+For all $m\ge8$ and $K\ge1025m^3$,
+\[
+ \frac{m^3\log(K/m)}{20000}\ \le\ B(K,m)\ \le\ \frac{(m+1)^3\log(K/m)}{2\log2}.
+\]
+\end{theorem}
+
+The bound of Theorem~\ref{thm:mix}(a) comes from the entropy decay $\Ent(P^th)\le e^{-t/B}\Ent(h)$ at grid sizes polynomial in $m$, which costs $B\log\log|\Omega_{K,m}|$. Theorem~\ref{thm:lsi} shows that $B$ itself grows like $m^3\log(K/m)$ on sparse grids, so this route alone gives order $m^3\log^2m$ at $K=m^{c}$ for every fixed $c>3$ and is unbounded in $K$. Theorem~\ref{thm:lsi} gives no lower bound on the mixing time, and it does not rule out a modified log-Sobolev or entropy-contraction argument.
+
+\subsection*{Relation to earlier work}
+Aldous and Fill state the lower bound $\tau_2\ge m^3/(8\pi^2)$, obtained from the variational characterization with the test function $\sum_i\sin(2\pi x_i/m)$ (presumably $2\pi x_i/K$ is meant), and quote from Cu\'ellar Montoya~\cite{CM97} the bound $\tau_1=O(m^{10})$, proved by a lengthy analysis of the coupling that uses the same box and direction in both copies~\cite[Example~14.32]{AF}. The abstract of~\cite{CM97} describes the result as a mixing time polynomial in $m$ of degree at most $12$, together with a lower bound of degree $3$ through the relaxation time; we have not seen the full text, and we compare with the figure $O(m^{10})$ printed in~\cite{AF}. Since $\tau_2\le\tau_1$ \cite[Chapter~4, Lemma~4.23]{AF}, no upper bound on $\tau_2$ better than $O(m^{10})$ was available, and we found no later work on this chain (see the end of the Open problems section). Our contributions are the following. First, the upper bound $\tau_2=O(m^3)$, which completes $\tau_2=\Theta(m^3)$, together with the monotonicity in $K$, the exact maximum over $K$ and the asymptotic constant $1/(2\pi^2)$ at high density; our lower bound $m(m+1)(m+2)/(4\pi^2)$ also exceeds the bound $m^3/(8\pi^2)$ printed in~\cite{AF} by a factor greater than $2$; a lower bound of order $m^3$ is not new, since~\cite{CM97} already states one, through the relaxation time, with a constant we have not seen. Second, the improvement of $\tau_1$ from $O(m^{10})$ to $O(m^3\log^2m)$ uniformly in $K$, and the conjectured order $O(m^3\log m)$ for $K=O(m)$ and, at every density, for averaged starts. Third, Theorem~\ref{thm:lsi}, which shows where the remaining logarithm is lost. The ingredients are standard and are not ours: the log-Sobolev inequality for the Bernoulli--Laplace model of Lee and Yau~\cite[Theorem~5]{LY98}, the log-Sobolev inequality for the simple exclusion process on an interval of Yau~\cite[Theorem~A]{Yau97}, comparison of Dirichlet forms, and the standard entropy and $\chi^2$ arguments (cf.~\cite{DSC96}). Combined with~\cite[Lemma~4.23]{AF}, $\tau_1\le\tau_2(1+\frac12\log|\Omega_{K,m}|)$, Theorem~\ref{thm:relax} alone gives $\tau_1=O(m^4\log K)$, which depends on $K$; the uniform bound needs the random restriction of Section~\ref{sec:worst}.
+
+The chain differs from the exclusion processes on the cycle studied by Lacoin~\cite{Lac16,Lac17} (symmetric) and Schmid and Sly~\cite{SS26} (totally asymmetric): there particles jump to neighbouring sites, here a ball jumps across an empty arc of any length. It also differs from Smith's Gibbs sampler on the simplex~\cite{Smi14}, which resamples a uniformly chosen pair of coordinates, and from the non-intersecting walks of Ben-Hamou and Tarrago~\cite{BHT25}. The closest relative we know is the adjacent walk on the simplex of Caputo, Labb\'e and Lacoin~\cite{CLL20}, in which each of the ordered particles in an interval is resampled uniformly between its two neighbours; in the limit $K\to\infty$ our chain moves a particle into a uniform point of one of its two adjacent gaps, at a rate proportional to the length of that gap. Equivalently, a ball is resampled uniformly between its two neighbours at a rate proportional to the distance between them. With uniform rates, and viewed through the successive distances between the particles, this is the chain of Randall and Winkler~\cite{RW05} on the continuous circle, whose mixing time they determine up to a logarithmic factor, and its interval analogue is the adjacent walk of~\cite{CLL20}. The heuristic count of $m$ particles, each updated about once every $m$ steps, with an adjacent-walk relaxation time of order $m^2$, is consistent with the conjectured orders.
+
+\subsection*{Organization}
+Section~\ref{sec:extra} writes the Dirichlet form through an extra site and proves the upper bound of Theorem~\ref{thm:relax}. Section~\ref{sec:mono} proves the monotonicity in $K$, Section~\ref{sec:lower} the lower bound and Theorem~\ref{thm:relax}. Section~\ref{sec:worst} proves Theorem~\ref{thm:mix} for worst starts and Corollary~\ref{cor:AF}, Section~\ref{sec:avg} the averaged-start bound, and Section~\ref{sec:lsi} Theorem~\ref{thm:lsi}. Programs that check the identities and bounds on small cases are in the directory \code{code/}, with their output in \code{data/}; each numerical statement below says which program produces it.
+
+\section{The extra site and the upper bound}\label{sec:extra}
+
+For a symmetric stochastic matrix $M$ on a finite set with uniform law $\mu$, write $\cE_M(f)=\frac12\sum_{a,b}\mu(a)M(a,b)|f(a)-f(b)|^2$ and $\gap(M)=\min\{\cE_M(f)/\Var_\mu(f):f\text{ nonconstant}\}$. Then $\trel=1/\gap(P)$. Put $q=(K-m)/K$ and $a_m=1-\cos(2\pi/(m+1))$.
+
+For an $(m+1)$-subset $U\subseteq\mathbb Z_K$ and $f:\Omega_{K,m}\to\mathbb C$, put $f_U(y)=f(U\setminus\{y\})$ for $y\in U$. Let $C_U$ be the simple random walk on $U$ along the cyclic order inherited from $\mathbb Z_K$: from $y$ it moves to the cyclic successor $y^+$ or predecessor of $y$ in $U$ with probability $\frac12$ each (for $|U|=2$ both moves go to the other point). Its Dirichlet form with respect to the uniform law on $U$ is $\cE_{C_U}(g)=\frac1{2(m+1)}\sum_{y\in U}|g(y^+)-g(y)|^2$, and since $C_U$ is the simple random walk on the cycle of length $m+1$, $\gap(C_U)=1-\cos(2\pi/(m+1))=a_m$ (for $m=1$ the walk alternates between two points and its gap is $2=a_1$).
+
+Let $Q$ be the kernel on $\Omega_{K,m}$ with the same holding branch as $P$ but with the vacancy refreshed uniformly: choose $y$ uniformly; if $y\in A$ stay; otherwise choose $x$ uniformly in $A\cup\{y\}$ and move to $A\cup\{y\}\setminus\{x\}$. Thus $Q(A,A\setminus\{x\}\cup\{y\})=1/(K(m+1))$ for $x\in A$, $y\notin A$.
+
+\begin{lemma}\label{lem:rep}
+Let $U$ be a uniform $(m+1)$-subset of $\mathbb Z_K$. For every $f$,
+\begin{equation}\label{eq:rep}
+ \cE_P(f)=q\,\E_U\,\cE_{C_U}(f_U),\qquad \cE_Q(f)=q\,\E_U\Var_U(f_U),\qquad \pi(|f|^2)=\E_U\Big[\frac1{m+1}\sum_{y\in U}|f_U(y)|^2\Big],
+\end{equation}
+where $\Var_U$ is the variance under the uniform law on $U$. Consequently
+\begin{equation}\label{eq:comp}
+ \cE_P(f)\ \ge\ a_m\,\cE_Q(f).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The map $(A,y)\mapsto(A\cup\{y\},y)$ is a bijection from pairs with $A\in\Omega_{K,m}$, $y\notin A$ onto pairs $(U,y)$ with $|U|=m+1$, $y\in U$; there are $\binom Km(K-m)=\binom K{m+1}(m+1)$ of each. Given $(U,y)$, the first ball of $A=U\setminus\{y\}$ met from $y$ in direction $\varepsilon$ is the cyclic neighbour of $y$ in $U$ on that side, and the move leads to $U\setminus\{x\}$. Hence $f(A)=f_U(y)$ and the new value is $f_U(x)$ with $x$ a uniformly chosen cyclic neighbour of $y$ in $U$. Since each $(y,\varepsilon)$ has probability $1/(2K)$,
+\[
+ \cE_P(f)=\frac12\binom Km^{-1}\frac1{2K}\sum_U\sum_{y\in U}\sum_{\varepsilon}|f_U(y)-f_U(y_\varepsilon)|^2=\frac{(m+1)\binom K{m+1}}{K\binom Km}\,\frac{1}{\binom K{m+1}}\sum_U\cE_{C_U}(f_U),
+\]
+using $\sum_y\sum_\varepsilon|g(y)-g(y_\varepsilon)|^2=4(m+1)\cE_{C_U}(g)$, and $(m+1)\binom K{m+1}=(K-m)\binom Km$ gives the first identity. For $Q$ the same bijection gives $\cE_Q(f)=\frac12\binom Km^{-1}\frac1{K(m+1)}\sum_U\sum_{y,x\in U}|f_U(y)-f_U(x)|^2$, and $\sum_{x,y\in U}|g(x)-g(y)|^2=2(m+1)^2\Var_U(g)$. The third identity holds because $U\setminus\{y\}$, for $U$ uniform and $y$ uniform in $U$, is a uniform $m$-set. Finally $\cE_{C_U}(g)\ge a_m\Var_U(g)$ for every $g$.
+\end{proof}
+
+Let $L=K(m+1)(I-Q)$; it acts by $Lf(A)=\sum_{x\in A,\,y\notin A}\big(f(A)-f(A\setminus\{x\}\cup\{y\})\big)$, the Bernoulli--Laplace generator with unit rate per transposition~\cite{DS87}. For $R\subseteq\mathbb Z_K$ let $F_R(A)=\mathbf 1_{R\subseteq A}$, and put $\lambda_j=j(K-j+1)$ and $r=\min(m,K-m)$.
+
+\begin{lemma}\label{lem:Qspec}
+For $|R|=j\le m$,
+\begin{equation}\label{eq:LFR}
+ LF_R=\lambda_jF_R-(m-j+1)\sum_{i\in R}F_{R\setminus\{i\}}.
+\end{equation}
+The eigenvalues of $L$ are among $\lambda_0,\dots,\lambda_r$, and the eigenspace of $\lambda_j$ has dimension at most $\binom Kj$. In particular $\gap(Q)=1/(m+1)$.
+\end{lemma}
+
+\begin{proof}
+If $R\subseteq A$, the transpositions that destroy the event move one of the $j$ balls of $R$ to one of the $K-m$ empty boxes, so $LF_R(A)=j(K-m)$, which equals $\lambda_j-(m-j+1)j$. If $R\setminus A=\{i\}$, the transpositions that create the event move one of the $m-(j-1)$ balls of $A\setminus R$ to $i$, so $LF_R(A)=-(m-j+1)$, and on the right only $F_{R\setminus\{i\}}(A)=1$. Otherwise both sides vanish. This proves~\eqref{eq:LFR}.
+
+Let $V_j$ be the span of $\{F_R:|R|\le j\}$. Then $V_0\subseteq\dots\subseteq V_m$, and $V_m$ contains every point indicator $F_A$, so it is all functions. By~\eqref{eq:LFR}, $L$ maps $V_j$ into $V_j$ and acts as $\lambda_j$ on $V_j/V_{j-1}$. Since $L$ is self-adjoint for $\pi$, it preserves $W_j=V_j\ominus V_{j-1}$, and for $w\in W_j$ the vector $Lw-\lambda_jw$ lies in $W_j\cap V_{j-1}=\{0\}$. Hence $L=\lambda_j$ on $W_j$, $\dim W_j\le\binom Kj$, and the spectrum of $L$ lies in $\{\lambda_j:j\le m\}$. Complementation $A\mapsto\mathbb Z_K\setminus A$ maps the Bernoulli--Laplace generator with $m$ balls to the one with $K-m$ balls (a transposition of a ball and a hole is a transposition of a hole and a ball), so the spectrum also lies in $\{\lambda_j:j\le K-m\}$. Since $\lambda_i=\lambda_j$ only for $i=j$ or $i+j=K+1$, and $i\le m$, $j\le K-m$ with $i+j=K+1$ is impossible, the spectrum lies in $\{\lambda_j:j\le r\}$; for $j\le r$ the only $i\le m$ with $\lambda_i=\lambda_j$ is $i=j$, so the $\lambda_j$-eigenspace is $W_j$. Finally $\lambda_j-K=(j-1)(K-j)\ge0$ for $1\le j\le r$, and $W_1\ne0$ because $F_{\{x\}}-m/K$ is a nonzero element of it. Thus $\gap(L)=K$ and $\gap(Q)=1/(m+1)$.
+\end{proof}
+
+The multiplicities are in fact $\binom Kj-\binom K{j-1}$ (this is the spectrum of the Johnson graph, computed for the Bernoulli--Laplace model by Diaconis and Shahshahani~\cite{DS87}); we do not need it.
+
+\begin{proposition}\label{prop:upper}
+$\gap(P_{K,m})\ge a_m/(m+1)$ for all $K>m$, with equality at $K=m+1$.
+\end{proposition}
+
+\begin{proof}
+The inequality follows from~\eqref{eq:comp} and Lemma~\ref{lem:Qspec}. When $K=m+1$ the state is determined by its single empty box $v$. The chain stays unless $v$ is chosen (probability $1/K$), and then the ball on the chosen side moves into $v$, so the hole moves to $v\pm1$. Thus $P=(1-\frac1K)I+\frac1KC_K$ with $C_K$ the simple random walk on the $K$-cycle, and $\gap(P)=(1-\cos(2\pi/K))/K=a_m/(m+1)$.
+\end{proof}
+
+\begin{remark}\label{rem:rep}
+The identities~\eqref{eq:rep} and~\eqref{eq:LFR}, the spectrum of $Q$ with multiplicities $\binom Kj-\binom K{j-1}$, and the matrix inequality $I-P\ge a_m(I-Q)$ are checked by \code{code/check_identities.py} (parts (a), (b)) and \code{code/check_spectra.py}: \eqref{eq:LFR} exactly in integer arithmetic for $(K,m)\in\{(7,3),(8,4),(9,2),(6,5)\}$, all $R$ and all $A$; the rest in floating point for all $m\le7$, $K\le15$ with $\binom Km\le3500$, the smallest eigenvalue of $(I-P)-a_m(I-Q)$ being $\ge-2\cdot10^{-15}$. Output in \code{data/identities.txt} and \code{data/spectra.csv}.
+\end{remark}
+
+\section{Adding sites does not slow relaxation}\label{sec:mono}
+
+For $m<N\le K$ let $S$ be a uniform $N$-subset of $\mathbb Z_K$, give $S$ its inherited cyclic order, and let $P_S$ be the chain on $m$-subsets of $S$ defined by the same rule; it is a copy of $P_{N,m}$. For $f$ on $\Omega_{K,m}$, $f|_S$ is its restriction to $m$-subsets of $S$, and $\Var_S$, $\cE_{P_S}$ refer to the uniform law on those.
+
+\begin{lemma}\label{lem:restrict}
+\begin{equation}\label{eq:restrict}
+ \cE_{P_{K,m}}(f)=\frac{N(K-m)}{K(N-m)}\,\E_S\,\cE_{P_S}(f|_S).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Apply~\eqref{eq:rep} to $P_S$: $\cE_{P_S}(f|_S)=\frac{N-m}N\E[\cE_{C_U}(f_U)\mid S]$ with $U$ a uniform $(m+1)$-subset of $S$. A subset of $S$ has the same cyclic order in $S$ as in $\mathbb Z_K$, so $C_U$ and $f_U$ are the same objects as on $\mathbb Z_K$, and a uniform $(m+1)$-subset of a uniform $N$-subset is a uniform $(m+1)$-subset of $\mathbb Z_K$. Hence $\E_S\cE_{P_S}(f|_S)=\frac{N-m}N\E_U\cE_{C_U}(f_U)=\frac{N-m}N\cdot\frac K{K-m}\cE_P(f)$.
+\end{proof}
+
+\begin{lemma}\label{lem:var}
+With $A$ a uniform $m$-subset of $S$,
+\[
+ \Var\big(\E[f(A)\mid S]\big)\le\frac{m(K-N)}{N(K-m)}\Var(f),\qquad\text{equivalently}\qquad \E_S\Var_S(f|_S)\ge\frac{K(N-m)}{N(K-m)}\Var(f).
+\]
+\end{lemma}
+
+\begin{proof}
+The two forms are equivalent by $\Var(f)=\E_S\Var_S(f|_S)+\Var(\E[f(A)\mid S])$ and $1-\frac{m(K-N)}{N(K-m)}=\frac{K(N-m)}{N(K-m)}$. Build $A_m\subset A_{m+1}\subset\dots\subset A_N$ by adding at each step a uniform site outside the current set, starting from a uniform $m$-set $A_m$. Then $(A_m,A_N)$ has the law of $(A,S)$, and in reverse the sequence is a Markov chain that deletes a uniform element at each step. For $h$ on $k$-sets let $(U_kh)(T)=\frac1{k+1}\sum_{x\in T}h(T\setminus\{x\})$ on $(k+1)$-sets; by the reverse Markov property $\E[f(A_m)\mid A_N]=U_{N-1}\cdots U_mf(A_N)$. Each $U_k$ preserves means. For $h$ with mean zero and $T$ a uniform $(k+1)$-set,
+\[
+ \E\big[(U_kh)(T)^2\big]=\E[h^2]-\E_T\Var_T(h_T)=\E[h^2]-\frac{K}{K-k}\cE_{Q^{(k)}}(h)\le\Big(1-\frac{K}{(K-k)(k+1)}\Big)\E[h^2],
+\]
+where $Q^{(k)}$ is the refresh kernel of Section~\ref{sec:extra} with $k$ balls, $h_T(y)=h(T\setminus\{y\})$, the middle equality is~\eqref{eq:rep} for $Q^{(k)}$, and the inequality is $\gap(Q^{(k)})=1/(k+1)$ from Lemma~\ref{lem:Qspec} ($1\le k\le K-1$). The factor equals $\frac{k(K-k-1)}{(k+1)(K-k)}$, and the product over $k=m,\dots,N-1$ telescopes to $\frac mN\cdot\frac{K-N}{K-m}$.
+\end{proof}
+
+For $f(A)=\mathbf 1_{x\in A}$ one has $\E[f(A)\mid S]=\frac mN\mathbf 1_{x\in S}$ and equality holds in Lemma~\ref{lem:var}.
+
+\begin{proposition}\label{prop:mono}
+For $m<N\le K$, $\trel(K,m)\le\trel(N,m)$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:var}, the Poincar\'e inequality for each copy $P_S$ of $P_{N,m}$, and~\eqref{eq:restrict},
+\[
+ \Var(f)\le\frac{N(K-m)}{K(N-m)}\E_S\Var_S(f|_S)\le\trel(N,m)\,\frac{N(K-m)}{K(N-m)}\E_S\cE_{P_S}(f|_S)=\trel(N,m)\,\cE_{P_{K,m}}(f).\qedhere
+\]
+\end{proof}
+
+\begin{remark}\label{rem:mono}
+\code{code/check_identities.py}, parts (c) and (d), checks~\eqref{eq:restrict} to $3\cdot10^{-16}$ with random $f$ for $(K,m,N)\in\{(9,3,5),(10,4,7),(11,2,4),(9,3,8),(10,5,6),(12,3,4)\}$, the variance inequality in the same cases, and the equality case at $(10,3,6)$. \code{code/check_spectra.py} confirms that $\trel(K,m)$ is nonincreasing in $K$ for all $m\le7$, $K\le15$ with $\binom Km\le3500$ (dense eigenvalues), and for $m=3$, $K\le40$, $m=4$, $K\le28$, $m=5$, $K\le22$ (Lanczos iteration on mean-zero vectors); for example $\trel(K,3)$ decreases from $4$ at $K=4$ to $3.7099$ at $K=40$, and $\trel(K,4)$ from $7.2361$ to $6.3637$ at $K=28$. For $m=1$ and $m=2$ it equals $1$ and $2$ for every $K\le15$, and this holds for all $K$: $P_{K,1}$ is the uniform refresh, and for $m=2$ the two directions from an empty box $y$ lead to the two different balls, so with $F$ as in Section~\ref{sec:lower}, $(P-I)F(A)=\frac1{2K}\sum_{y\notin A}\big(2\omega^y-F(A)\big)=-\frac12F(A)$, whence $\trel(K,2)\ge2$, while Theorem~\ref{thm:relax}(b) gives $\trel(K,2)\le3/(1-\cos(2\pi/3))=2$. Output in \code{data/spectra.csv} and \code{data/spectra_lanczos.csv}; the run takes about one minute.
+\end{remark}
+
+\section{A Fourier lower bound}\label{sec:lower}
+
+\begin{proposition}\label{prop:lower}
+For $K>m\ge1$, $\trel(K,m)\ge\dfrac{m(m+1)(m+2)K^2}{2\pi^2(K-1)(2K-m)}$.
+\end{proposition}
+
+\begin{proof}
+Let $\omega=e^{2\pi i/K}$ and $F(A)=\sum_{x\in A}\omega^x$. Since $\Pb(x\in A)=m/K$ and $\sum_x\omega^x=0$, $\pi(F)=0$. Since $\Pb(x,y\in A)=\frac{m(m-1)}{K(K-1)}$ for $x\ne y$ and $\sum_{x\ne y}\omega^{x-y}=|\sum_x\omega^x|^2-K=-K$,
+\[
+ \pi(|F|^2)=m-\frac{m(m-1)}{K-1}=\frac{m(K-m)}{K-1}.
+\]
+A move $A\to A\setminus\{x\}\cup\{y\}$ changes $F$ by $\omega^y-\omega^x$, and $|\omega^y-\omega^x|^2=2(1-\cos(2\pi D/K))$ with $D$ the distance from $y$ to $x$ in the chosen direction. Hence $\cE_P(F)=q\,\E[1-\cos(2\pi D/K)]$, where $A$ is uniform, $y$ is uniform outside $A$ and the direction is fair. Given $y$ and the direction, $A$ is a uniform $m$-subset of the $K-1$ other sites, which we label $1,\dots,K-1$ by their distance from $y$ in that direction; so $D$ is the minimum of a uniform $m$-subset of $\{1,\dots,K-1\}$ and $\Pb(D>s)=\binom{K-1-s}m/\binom{K-1}m$. Summing, with $\sum_{s\ge0}\binom{K-1-s}m=\binom K{m+1}$ and $\sum_{s\ge0}s\binom{K-1-s}m=\binom K{m+2}$,
+\[
+ \E D=\frac{\binom K{m+1}}{\binom{K-1}m}=\frac K{m+1},\qquad \E D(D-1)=\frac{2\binom K{m+2}}{\binom{K-1}m}=\frac{2K(K-m-1)}{(m+1)(m+2)},\qquad \E D^2=\frac{K(2K-m)}{(m+1)(m+2)}.
+\]
+By $1-\cos u\le u^2/2$, $\cE_P(F)\le q\,2\pi^2\E D^2/K^2=\frac{2\pi^2(K-m)(2K-m)}{(m+1)(m+2)K^2}$. The real and imaginary parts $F_1,F_2$ of $F$ are real functions with $\Var(F_1)+\Var(F_2)=\pi(|F|^2)$ and $\cE_P(F_1)+\cE_P(F_2)=\cE_P(F)$, so one of them has $\Var/\cE_P\ge\pi(|F|^2)/\cE_P(F)$, and $\trel\ge\pi(|F|^2)/\cE_P(F)$, which is the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:relax}]
+(a) is Proposition~\ref{prop:mono} with $N=K-1$. (b) is Propositions~\ref{prop:upper} and~\ref{prop:lower}. For (c), $K^2\ge\frac12(K-1)(2K-m)$ gives the lower bound, and $1-\cos u=2\sin^2(u/2)\ge2u^2/\pi^2$ for $0\le u\le\pi$ gives $a_m\ge8/(m+1)^2$ and the upper bound. If $m\to\infty$ and $m/K\to1$ then $K^2/((K-1)(2K-m))\to1$, so the lower bound is $\sim m^3/(2\pi^2)$, as is the upper bound $(m+1)/a_m\sim(m+1)^3/(2\pi^2)$. (d) is Lemma~\ref{lem:pos} below.
+\end{proof}
+
+\begin{remark}\label{rem:lower}
+\code{code/check_identities.py}, part (e), checks $\pi(F)=0$, $\pi(|F|^2)=m(K-m)/(K-1)$ and $\cE_P(F)=q\,\E[1-\cos(2\pi D/K)]$ for $(K,m)\in\{(8,3),(9,4),(7,2),(11,5),(10,1)\}$, and the three moments of $D$ exactly in rational arithmetic for all $1\le m<K\le29$. In every case of Remark~\ref{rem:mono} the two bounds of Theorem~\ref{thm:relax}(b) hold, with equality on the right at $K=m+1$. At low density the lower bound is not sharp for fixed $m$: $\trel$ exceeds it by a factor $2.29$ at $(K,m)=(40,3)$ and $1.87$ at $(28,4)$ (\code{data/spectra_lanczos.csv}). Almost all of this loss comes from the step $1-\cos u\le u^2/2$: the quotient $\pi(|F|^2)/(q\,\E[1-\cos(2\pi D/K)])$ is within $10\%$ of $\trel$ in these cases (computed by \code{code/check_spectra.py}, same file).
+\end{remark}
+
+\section{Worst-start mixing}\label{sec:worst}
+
+\begin{lemma}\label{lem:pos}
+For $m\ge2$, $P_{K,m}\ge\frac m{2K}I$ as quadratic forms; for $m=1$, $P_{K,1}=\frac1KJ$ with $J$ the all-ones matrix. In particular all eigenvalues of $P$ are in $[0,1]$.
+\end{lemma}
+
+\begin{proof}
+For $m=1$ every target $y\ne x$ receives the ball, so $P(\{x\},\{y\})=1/K$ for all $y$. Let $m\ge2$. For an $(m-1)$-set $B$ and an open arc $\alpha$ between cyclically consecutive points of $B$ (for $|B|=1$, the whole complement of $B$) let $\mathcal C_{B,\alpha}=\{B\cup\{x\}:x\in\alpha\}$ and $J_{B,\alpha}$ the all-ones matrix on it. If $A'=A\setminus\{x\}\cup\{y\}\ne A$ is reachable in one step, then no ball of $A$ lies strictly between $y$ and $x$ on the side searched, so $x,y$ lie in a common arc $\alpha$ of $B=A\cap A'$, and $\{A,A'\}$ lies in exactly one set $\mathcal C_{B,\alpha}$. Conversely, if $x\ne y$ lie in a common arc of $B$, then from $B\cup\{x\}$ the target $y$ is empty and exactly one direction leads from $y$ to $x$ without passing another ball, because $m\ge2$; so $P(A,A')=1/(2K)$. Each $A$ lies in exactly $m$ of the sets $\mathcal C_{B,\alpha}$ (one for each choice of the removed ball), and $P(A,A)=m/K$. Hence $2KP=\sum_{B,\alpha}J_{B,\alpha}+mI$, a sum of positive semidefinite matrices and $mI$.
+\end{proof}
+
+For a probability density $h$ with respect to $\pi$ write $H(h)=\pi(h\log h)=\Ent_\pi(h)$. After one step from the law $h\pi$ the density is $Ph$, because $P$ is symmetric and $\pi$ uniform.
+
+\begin{lemma}\label{lem:ent}
+Suppose $\Ent_\pi(g^2)\le B\,\cE_P(g)$ for all real $g$. Then $H(Ph)\le(1-1/B)H(h)$ for every density $h$, and
+\[
+ d_{K,m}(t)\le\Big(\tfrac12e^{-t/B}\log\tbinom Km\Big)^{1/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+By stationarity, $H(h)-H(Ph)=\sum_A\pi(A)\Ent_{P(A,\cdot)}(h)$, the $\pi$-average of the entropies of $h$ under the rows of $P$. For a probability measure $\mu$ and $g\ge0$ with $\mu(g)=1$, the pointwise inequality $u\log u-u+1\ge(\sqrt u-1)^2$ (with $u=v^2$ it reads $\log v\ge1-1/v$) gives $\Ent_\mu(g)\ge\mu(\sqrt g-1)^2=2(1-\mu\sqrt g)\ge1-(\mu\sqrt g)^2=\Var_\mu(\sqrt g)$, since $\mu\sqrt g\le1$; by homogeneity $\Ent_\mu(g)\ge\Var_\mu(\sqrt g)$ for all $g\ge0$. Hence, with $g=\sqrt h$,
+\[
+ H(h)-H(Ph)\ge\sum_A\pi(A)\Var_{P(A,\cdot)}(g)=\langle g,(I-P^2)g\rangle_\pi\ge\langle g,(I-P)g\rangle_\pi=\cE_P(g)\ge H(h)/B,
+\]
+where the second inequality is $(I-P)P\ge0$, which holds by Lemma~\ref{lem:pos} because $I-P$ and $P$ commute and are positive semidefinite. Iterating, $H(P^th)\le e^{-t/B}H(h)$. For the start at $A$, $h=\binom Km\mathbf 1_A$ and $H(h)=\log\binom Km$; Pinsker's inequality $\|\nu-\pi\|_\TV\le(\frac12H)^{1/2}$ finishes the proof.
+\end{proof}
+
+\begin{proposition}\label{prop:finite}
+For all $K>m\ge1$,
+\[
+ B(K,m)\le\frac2{\log2}\,\frac{m+1}{a_m}\,\log\frac{K^2}{m(K-m)}\qquad\text{and}\qquad B(K,m)\le8C_{\rm Y}K^3,
+\]
+where $C_{\rm Y}$ is the absolute constant of~\cite[Theorem~A]{Yau97} for the simple exclusion process.
+\end{proposition}
+
+\begin{proof}
+First bound. Salez~\cite{Sal21} writes the Bernoulli--Laplace chain on $n$ sites with Dirichlet form $\cE_{\rm BL}(f)=\frac1{2n}\sum_{i<j}\E(\nabla^{ij}f)^2$ and log-Sobolev constant in the form $\Ent(f)\le\tau\,\cE_{\rm BL}(\sqrt f,\sqrt f)$, and states the result of Lee and Yau~\cite[Theorem~5]{LY98} as $\tau(k,n-k)\le\frac2{\log2}\log\frac{n^2}{k(n-k)}$ for $0<k<n$ (\cite[Theorem~3]{Sal21} in the arXiv version, the two-urn theorem of Section~1.3 in the published version). With $n=K$, $k=m$ we have $\cE_Q=\cE_{\rm BL}/(m+1)$, since $Q$ has rate $1/(K(m+1))$ per transposition of a ball and a hole. With~\eqref{eq:comp}, and $\cE_P(|g|)\le\cE_P(g)$, this gives the first bound.
+
+Second bound. Cut the circle between $K-1$ and $0$ and keep only the $K-1$ edges $\{i,i+1\}$, $0\le i\le K-2$. For a ball at $x$ and an empty neighbour $y=x\pm1$, the move $A\to A\setminus\{x\}\cup\{y\}$ has probability $1/(2K)$ (target $y$, direction towards $x$). Hence $\cE_P(f)\ge\frac1{2K}\cE_{\rm ex}(f)$, where $\cE_{\rm ex}(f)=\frac12\sum_A\pi(A)\sum_{i=0}^{K-2}(f(A^{i,i+1})-f(A))^2$ is the Dirichlet form of the symmetric simple exclusion process on the path with unit edge rates and $A^{i,i+1}$ exchanges the contents of $i$ and $i+1$. Yau's Theorem~A~\cite{Yau97}, for the cube of width $L=K$ in dimension $d=1$ with at most $R=1$ particle per site, states $\Ent(f)\le C_{\rm Y}L^2D(\sqrt f)$ for every density $f$ with respect to the uniform law on configurations with any fixed number of particles, with $C_{\rm Y}$ independent of $L$ and of the particle number; for $R=1$ the canonical measure is uniform whatever the single-site law. His Dirichlet form $D$ sums $\E[(f(T_{x,x+e}\eta)-f(\eta))^2+(f(T_{x+e,x}\eta)-f(\eta))^2]$ over neighbouring pairs, where $T_{x,y}$ moves a particle from $x$ to $y$; for $R=1$ at most one of the two moves is possible and it is the exchange, so in either reading of the sum over $e$, $D\le4\cE_{\rm ex}$. Thus $\Ent(g^2)\le4C_{\rm Y}K^2\cE_{\rm ex}(g)\le8C_{\rm Y}K^3\cE_P(g)$.
+\end{proof}
+
+The second bound loses nothing at density $m/K$ bounded below. The first carries the factor $\log(K^2/(m(K-m)))$, which is bounded when $m/K$ stays away from $0$ and $1$ (it equals $\log 4$ at $K=2m$), but is of order $\log m$ when $K-m=O(1)$ and grows like $\log(K/m)$ when $K/m\to\infty$. The second bound is used to cover all $K\le C_0m$, including $K-m$ small, at once.
+
+\begin{lemma}\label{lem:restr}
+Let $m<N\le K$, $1\le t\le N-m$, and $b_N=\big(mt+\binom t2\big)/N$. Then
+\begin{equation}\label{eq:restr}
+ d_{K,m}(t)\le d_{N,m}(t)+2\Big(b_N+\frac{m^2}N\Big),\qquad d^{\rm av}_{K,m}(t)\le d^{\rm av}_{N,m}(t)+2\Big(b_N+\frac{m^2}N\Big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $A\in\Omega_{K,m}$ and let $S$ be a uniform $N$-subset of $\mathbb Z_K$ containing $A$, with $P_S$ as in Section~\ref{sec:mono}. Drive the chain on $\mathbb Z_K$ by i.i.d.\ uniform targets $Y_1,\dots,Y_t$ in $\mathbb Z_K$ and fair directions $\varepsilon_1,\dots,\varepsilon_t$, and the chain $P_S$ by i.i.d.\ uniform targets $Z_1,\dots,Z_t$ in $S$ and the same directions. Call a list of targets fresh if its entries are distinct and avoid $A$. Along a fresh list every target is empty when it is chosen, the occupied set at each time lies in $A\cup\{\text{earlier targets}\}$, and the donor is the neighbour of the target in the cyclic order of the occupied set together with the target. This order is the same in $S$ as in $\mathbb Z_K$, so both chains follow one deterministic map $\Phi$ of the fresh list and the directions.
+
+Given freshness, $(Y_i)$ is a uniform ordered sample without replacement from $\mathbb Z_K\setminus A$. Given $S$ and freshness, $(Z_i)$ is a uniform ordered sample without replacement from $S\setminus A$, and since $S\setminus A$ is a uniform $(N-m)$-subset of $\mathbb Z_K\setminus A$ and $t\le N-m$, averaging over $S$ gives again a uniform ordered sample from $\mathbb Z_K\setminus A$. The probability of freshness does not depend on $S$. Hence both $P^t(A,\cdot)$ and $\bar\mu=\E_S P_S^t(A,\cdot)$ are mixtures of the same law $\rho$ (the law of $\Phi$ at a uniform fresh list) with weights at least $1-b_K$ and $1-b_N$, where the union bound over the $t$ events $\{Y_i\in A\}$ and the $\binom t2$ events $\{Y_i=Y_j\}$ bounds the failure probability on a grid of size $M$ by $b_M$. So $\|P^t(A,\cdot)-\bar\mu\|_\TV\le b_K+b_N$.
+
+Next, a uniform $m$-subset of $S$ meets $A$ with probability at most $m\cdot\frac mN$; conditioned not to meet $A$ it is a uniform $m$-subset of $S\setminus A$, and averaged over $S$ a uniform $m$-subset of $\mathbb Z_K\setminus A$. The same holds for $\pi_{K,m}$ with $m^2/K$. Hence $\|\E_S\pi_S-\pi_{K,m}\|_\TV\le m^2/N+m^2/K$. By convexity $\|\bar\mu-\E_S\pi_S\|_\TV\le\E_S\|P_S^t(A,\cdot)-\pi_S\|_\TV$, which is at most $d_{N,m}(t)$ because $P_S$ is a copy of $P_{N,m}$. Adding up and using $K\ge N$,
+\begin{equation}\label{eq:restrA}
+ \|P^t(A,\cdot)-\pi_{K,m}\|_\TV\le\E_S\|P_S^t(A,\cdot)-\pi_S\|_\TV+2\Big(b_N+\frac{m^2}N\Big).
+\end{equation}
+Taking the maximum over $A$ gives the first inequality. For the second, average~\eqref{eq:restrA} over a uniform $A$: the pair ($A$ uniform, $S$ uniform containing $A$) has the law of ($S$ a uniform $N$-set, $A$ a uniform $m$-subset of $S$), so the average of the first term on the right is $d^{\rm av}_{N,m}(t)$.
+\end{proof}
+
+No condition on the spacing of the initial balls enters~\eqref{eq:restr}. If $N<2m$ the bound is trivial, since then $m^2/N>m/2\ge1$ for $m\ge2$.
+
+\begin{remark}\label{rem:coupling}
+\code{code/check_coupling.py} computes $\|P^t(A,\cdot)-\E_SP_S^t(A,\cdot)\|_\TV$ exactly for $(K,m,N)\in\{(10,2,5),(12,2,6),(12,3,7),(13,3,8),(14,2,9),(11,4,9),(14,3,6)\}$, two starting sets each and all $1\le t\le N-m$, and confirms the bound $b_K+b_N$, the bound $m^2/N+m^2/K$ for the stationary laws, and~\eqref{eq:restrA}. At these sizes the bounds are far from tight; the check guards against an error in the coupling rather than measuring its loss. Output in \code{data/coupling.csv}.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mix} for worst starts]
+Fix $\epsilon\in(0,1)$. By Lemma~\ref{lem:ent}, $d_{K,m}(t)\le\epsilon$ once $t\ge B(K,m)\log\big(\log\binom Km/(2\epsilon^2)\big)$.
+
+The case $K\le C_0m$. By Proposition~\ref{prop:finite}, $B\le8C_{\rm Y}C_0^3m^3$, and $\log\binom Km\le K\log2\le C_0m$. So $t_{\rm mix}(\epsilon)\le C_{\epsilon,C_0}m^3\log(2m)$.
+
+The case $K\le N_m:=\lceil(2m)^{10}\rceil$. Since $m(K-m)\ge K-1$, $\log\frac{K^2}{m(K-m)}\le\log(2K)\le11\log(2m)+1$, and $(m+1)/a_m\le(m+1)^3/8$, the first bound of Proposition~\ref{prop:finite} gives $B\le c\,m^3\log(2m)$; also $\log\binom Km\le m\log K\le11m\log(2m)$. Hence $t_{\rm mix}(\epsilon)\le T_\epsilon(m):=\lceil c_\epsilon m^3\log^2(2m)\rceil$ for $m<K\le N_m$, with $c$ absolute and $c_\epsilon$ depending only on $\epsilon$.
+
+The case $K>N_m$. Apply~\eqref{eq:restr} with $N=N_m$ and $t=T_{\epsilon/2}(m)$, so that $d_{N,m}(t)\le\epsilon/2$. Since $t=O(m^3\log^2(2m))$ and $N\ge(2m)^{10}$, both $t\le N-m$ and $2(b_N+m^2/N)\le2\big(mt+t^2\big)/N+2m^2/N\le\epsilon/2$ hold for $m\ge m_0(\epsilon)$; then $d_{K,m}(t)\le\epsilon$. For each of the finitely many $m<m_0(\epsilon)$, fix $m$ and let $N\to\infty$ instead: by the first bound of Proposition~\ref{prop:finite} and Lemma~\ref{lem:ent}, $d_{N,m}(t_N)\le\epsilon/2$ at some $t_N=O_m(\log N\log\log N)$, so $t_N\le N-m$ and $2(b_N+m^2/N)\le\epsilon/2$ for some finite $N=N(m,\epsilon)$; then~\eqref{eq:restr} bounds $t_{\rm mix}(\epsilon)$ by $t_N$ for all $K\ge N(m,\epsilon)$, and the finitely many chains with $m<K<N(m,\epsilon)$ are irreducible (the nearest-neighbour exchanges connect $\Omega_{K,m}$) and aperiodic (they hold with probability $m/K$). So $\sup_Kt_{\rm mix}(\epsilon)<\infty$ for each such $m$, and the constant $C_\epsilon$ absorbs these finitely many values of $m$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:AF}]
+The statement on $\tau_2$ is Theorem~\ref{thm:relax}(c), since $\tau_2=\trel$ for a discrete-time chain~\cite[Chapter~4, Section~4.4]{AF}. For $\tau_1$, let $T=t_{\rm mix}(1/(4e))$ for the discrete chain, so that $\bar d(T)\le2d(T)\le1/(2e)$, where $\bar d(n)=\max_{A,A'}\|P^n(A,\cdot)-P^n(A',\cdot)\|_\TV$ is nonincreasing in $n$. The continuized chain at time $s$ has kernel $\sum_n\Pb(N_s=n)P^n$ with $N_s$ Poisson of mean $s$, so by convexity its pairwise distance is at most $\bar d(T)+\Pb(N_s<T)$. At $s=2\max(T,6)$ the Chernoff bound $\Pb(N_s\le s/2)\le e^{-s(1-\log2)/2}$ gives $\Pb(N_s<T)\le e^{-1.8}<1/(2e)$, so $\tau_1\le2\max(T,6)$, and Theorem~\ref{thm:mix} bounds $T$.
+\end{proof}
+
+\section{Averaged starts}\label{sec:avg}
+
+\begin{proposition}\label{prop:avg}
+For all $K>m\ge1$ and $t\ge0$,
+\[
+ d^{\rm av}_{K,m}(t)\le\frac12\Big(\exp\big(Ke^{-ta_m/(m+1)}\big)-1\Big)^{1/2}.
+\]
+\end{proposition}
+
+\begin{proof}
+For a start $A$ let $\chi^2_A=\sum_B\pi(B)\big(P^t(A,B)/\pi(B)-1\big)^2$. Then $\|P^t(A,\cdot)-\pi\|_\TV\le\frac12(\chi^2_A)^{1/2}$ by Cauchy--Schwarz, and since $P$ is symmetric and $\pi$ uniform, 
+\[
+ \sum_A\pi(A)\chi^2_A=\sum_{A,B}P^t(A,B)P^t(B,A)-1=\operatorname{tr}(P^{2t})-1.
+\]
+Let $0=\mu_1<\mu_2\le\dots$ and $0=\nu_1\le\nu_2\le\dots$ be the eigenvalues of $I-P$ and of $a_m(I-Q)$ in increasing order. By~\eqref{eq:comp} and the min-max principle, $\mu_i\ge\nu_i$; by Lemma~\ref{lem:pos}, $0\le1-\mu_i\le1-\nu_i$. Hence
+\[
+ \operatorname{tr}(P^{2t})-1=\sum_{i\ge2}(1-\mu_i)^{2t}\le\sum_{i\ge2}(1-\nu_i)^{2t}\le\sum_{i\ge2}e^{-2t\nu_i}.
+\]
+By Lemma~\ref{lem:Qspec} the nonzero $\nu_i$ are $a_m\lambda_j/(K(m+1))$ with $1\le j\le r=\min(m,K-m)$, each with multiplicity at most $\binom Kj$, and $\lambda_j/K=j(K-j+1)/K\ge j/2$ because $j\le K/2$. So the sum is at most $\sum_{j\ge1}\binom Kj e^{-ta_mj/(m+1)}\le\exp(Ke^{-ta_m/(m+1)})-1$, and Jensen's inequality for the square root finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mix}(b)]
+If $K\le N_m=\lceil(2m)^{10}\rceil$, Proposition~\ref{prop:avg} gives $d^{\rm av}_{K,m}(t)\le\epsilon$ for $t\ge(m+1)a_m^{-1}\big(\log N_m+c'_\epsilon\big)$, which is $O_\epsilon(m^3\log(2m))$. If $K>N_m$, apply the second inequality of~\eqref{eq:restr} with $N=N_m$ and $t=O_\epsilon(m^3\log(2m))$ chosen so that $d^{\rm av}_{N,m}(t)\le\epsilon/2$; then $b_N+m^2/N=O(m^6\log^2(2m)/m^{10})$, and small $m$ are handled as in the worst-start proof, now with $t_N=O_m(\log N)$.
+\end{proof}
+
+\begin{remark}\label{rem:avg}
+For all cases of Remark~\ref{rem:mono} with dense eigenvalues, \code{code/check_spectra.py} checks $\operatorname{tr}(P^{2t})-1\le\sum_{j=1}^r\binom Kj e^{-ta_mj/(m+1)}$ at $t=1,3,10,30$, and that the smallest eigenvalue of $P$ is at least $m/(2K)$ for $m\ge2$ (it equals $m/(2K)$ in $40$ of the $61$ cases with $m\ge2$). \code{code/check_identities.py}, part (f), checks the identity $2KP=\sum J_{B,\alpha}+mI$ of Lemma~\ref{lem:pos} exactly in rational arithmetic for $(K,m)\in\{(7,2),(8,3),(9,4),(6,5),(10,3),(8,2)\}$.
+\end{remark}
+
+\section{The log-Sobolev constant on sparse grids}\label{sec:lsi}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lsi}]
+Upper bound. For $K\ge2m$, $\frac{K^2}{m(K-m)}\le\frac{2K}m\le\big(\frac Km\big)^2$, and $(m+1)/a_m\le(m+1)^3/8$, so the first bound of Proposition~\ref{prop:finite} gives $B\le\frac2{\log2}\cdot\frac{(m+1)^3}8\cdot2\log\frac Km$.
+
+Lower bound: the trial function. Let $k=\lfloor m/2\rfloor\ge4$ and $d=m-k$, and let $D=\{0,\dots,d-1\}$ (the pins). Put $a_j=\min(j,k+1-j)$ for $1\le j\le k$, $a_0=a_{k+1}=0$, and $s=(K-d)/\sum_{j=1}^ka_j^2$. Since $a_j\le(k+1)/2$ and $k\le m/2$, $\sum_ja_j^2\le k(k+1)^2/4\le m^3/10$ for $m\ge8$, so $s\ge(1025m^3-m)/(m^3/10)>1024$. Choose integers $n_j=\lfloor sa_j^2\rfloor$ and add $1$ to the first $\sum_j(sa_j^2-\lfloor sa_j^2\rfloor)<k$ of them; then $\sum_jn_j=K-d$ and $|n_j-sa_j^2|\le1$. Split $\{d,\dots,K-1\}$, in increasing order, into consecutive intervals $I_1,\dots,I_k$ with $|I_j|=n_j$. Put $b_j=\sqrt{n_j/s}$, $b_0=b_{k+1}=0$, and $w(x)=1/b_j$ for $x\in I_j$, so that $\sum_{x\in I_j}w(x)^2=s$ for every $j$. Since $|b_j^2-a_j^2|\le1/s$ and $a_j\ge1$,
+\begin{equation}\label{eq:bclose}
+ |b_j-a_j|\le1/s\quad(0\le j\le k+1),\qquad b_j^2\le\tfrac{(k+1)^2}4+\tfrac1s\le k^2.
+\end{equation}
+Let $f(A)=\mathbf 1_{D\subseteq A}\prod_{x\in A\setminus D}w(x)$.
+
+Entropy. $f\ge0$ is supported on $\{A\supseteq D\}$, and $\Pb(D\subseteq A)=\prod_{i<d}\frac{m-i}{K-i}\le(m/K)^d$. By Jensen's inequality for the probability measure $f^2\pi/\pi(f^2)$, $\Ent_\pi(f^2)\ge\pi(f^2)\log(1/\Pb(D\subseteq A))\ge\pi(f^2)\,d\log(K/m)$.
+
+Energy. Apply~\eqref{eq:rep}. If $D\not\subseteq U$ then $f_U=0$. If $D\subseteq U$, write $R=U\setminus D$, $|R|=k+1$, and $W_R=\prod_{x\in R}w(x)$; then $f_U(y)=0$ for $y\in D$ and $f_U(y)=W_R/w(y)=W_Rb_j$ for $y\in R\cap I_j$. Let $v=v_R$ be the vector on $U$ with these entries divided by $W_R$. In the cyclic order of $U$ the pins come first and consecutively, then the points of $R$ in increasing order. By~\eqref{eq:rep},
+\begin{equation}\label{eq:quot}
+ \frac{\cE_P(f)}{\pi(f^2)}=\frac q2\cdot\frac{\E_\nu\sum_{i}(v_{i+1}-v_i)^2}{\E_\nu\sum_iv_i^2},
+\end{equation}
+the sums running over the $m+1$ cyclically consecutive positions of $U$, where $\nu$ is the law on $(k+1)$-subsets $R$ of $\mathbb Z_K\setminus D$ proportional to $W_R^2$.
+
+Sampling $\nu$. Draw $X_1,\dots,X_{k+1}$ independently from $\mathbb Z_K\setminus D$ with probabilities proportional to $w^2$; then the interval index $J_i$ of $X_i$ is uniform on $\{1,\dots,k\}$ and $X_i$ is uniform in $I_{J_i}$. Conditioned on the event $G$ that the $X_i$ are distinct, the set $\{X_1,\dots,X_{k+1}\}$ has law $\nu$. Two given draws coincide with probability $\sum_x(w(x)^2/(ks))^2=k^{-2}\sum_jn_j^{-1}$, and $n_j\ge(s-1)a_j^2$, $\sum_ja_j^{-2}\le2\sum_{n\ge1}n^{-2}<4$, so
+\[
+ \Pb(G^c)\le\binom{k+1}2\frac4{k^2(s-1)}=\frac{2(k+1)}{k(s-1)}<\frac1{128}.
+\]
+
+Denominator. At least half of the indices $j\in\{1,\dots,k\}$ satisfy $a_j\ge k/4$ (they are the $j$ with $k/4\le j\le k+1-k/4$), so $\E a_{J_1}^2\ge k^2/32$ and $\E b_{J_1}^2\ge k^2/32-1/s$. With $X=\sum_{i=1}^{k+1}b_{J_i}^2$, which equals $\sum_iv_i^2$ on $G$, and $X\le(k+1)k^2$ by~\eqref{eq:bclose},
+\[
+ \E[X\mid G]\ge\E[X\mathbf 1_G]\ge\E X-(k+1)k^2\Pb(G^c)\ge(k+1)\Big(\frac{3k^2}{128}-\frac1{1024}\Big)\ge\frac{(k+1)k^2}{50}.
+\]
+
+Numerator. Realize $J_i=\lceil kU_i\rceil$ with $U_1,\dots,U_{k+1}$ i.i.d.\ uniform on $(0,1)$; sort them, and add $J_{(0)}=0$, $J_{(k+2)}=k+1$. On $G$, the cyclic sequence $v$ consists of zeros on the pins and then the values $b_{J_{(1)}},\dots,b_{J_{(k+1)}}$, so $\sum_i(v_{i+1}-v_i)^2=Y:=\sum_{i=0}^{k+1}(b_{J_{(i+1)}}-b_{J_{(i)}})^2$. By~\eqref{eq:bclose} and since $a$ is $1$-Lipschitz on $\{0,\dots,k+1\}$, $|b_j-b_{j'}|\le|j-j'|+2/s\le3|j-j'|$ for $j\ne j'$, and the increment vanishes for $j=j'$. Also $J_{(i+1)}-J_{(i)}\le k\Delta_i+1$, where $\Delta_0,\dots,\Delta_{k+1}$ are the $k+2$ spacings of the $U_i$ in $[0,1]$. Each spacing has the Beta$(1,k+1)$ law, so $\E\sum_i\Delta_i^2=2/(k+3)$, and
+\[
+ \E Y\le9\,\E\sum_i(k\Delta_i+1)^2\le9\Big(\frac{4k^2}{k+3}+2(k+2)\Big)\le63k,\qquad \E[Y\mid G]\le\frac{\E Y}{\Pb(G)}\le64k.
+\]
+
+Conclusion. By~\eqref{eq:quot}, $\cE_P(f)/\pi(f^2)\le\frac12\cdot64k\cdot\frac{50}{(k+1)k^2}\le1600/k^2$. Hence $B\ge\Ent_\pi(f^2)/\cE_P(f)\ge d\log(K/m)\,k^2/1600$, and $d\ge m/2$, $k\ge(m-1)/2\ge7m/16$ give $B\ge\frac{49}{819200}m^3\log(K/m)\ge m^3\log(K/m)/20000$.
+\end{proof}
+
+\begin{remark}\label{rem:lsi}
+\code{code/check_lsi_trial.py} verifies~\eqref{eq:quot} by brute force against the chain for four small configurations with arbitrary interval lengths and weights, and evaluates the right side of~\eqref{eq:quot} exactly, by a recursion over the numbers of points of $R$ in each interval, for the construction above at $K=1025m^3$, $8\le m\le200$. The product $k^2\,\cE_P(f)/\pi(f^2)$ is $3.12$ at $k=4$, $5.43$ at $k=7$, $9.04$ at $k=20$, $10.76$ at $k=40$ and $12.02$ at $k=100$, far below the bound $1600$ used in the proof, and the resulting lower bound for $B$ is between $0.010$ and $0.041$ times $m^3\log(K/m)$ in this range. The script also checks the counting facts used above for $8\le m<3000$: $s\ge52479$ at $K=1025m^3$, $\sum_ja_j^2\le0.0196m^3$, $2(k+1)/(k(s-1))<5\cdot10^{-5}$, and that at least half of the $a_j$ are $\ge k/4$ for all $k<5000$. Output in \code{data/lsi_trial.csv} and \code{data/lsi_constants.txt}; the run takes a few seconds.
+\end{remark}
+
+\section*{Open problems}
+
+1. Worst-start mixing on sparse grids. Is $t_{\rm mix}(1/4)=O(m^3\log m)$ uniformly in $K$, which is the remaining half of the conjecture of~\cite{AF}? Our proof stops at Lemma~\ref{lem:ent}: it pays $B(K,m)\log\log\binom Km$, and on the grids of size $N=(2m)^{10}$ to which Lemma~\ref{lem:restr} reduces the problem, Theorem~\ref{thm:lsi} gives $B\asymp m^3\log m$, so the product is of order $m^3\log^2m$. Lemma~\ref{lem:restr} cannot reduce further, to the dense grids where Proposition~\ref{prop:finite} gives $B=O(m^3)$, because its error $b_N$ is small only when $N\gg t^2\approx m^6$, and on every such grid Theorem~\ref{thm:lsi} gives $B\ge m^3\log(N/m)/20000\ge c\,m^3\log m$.
+
+2. Modified log-Sobolev constant. Is the modified log-Sobolev constant of the continuized chain, the best $\rho$ in $\Ent_\pi(h)\le\rho\,\cE_P(h,\log h)$, where $\cE_P(f,g)=\frac12\sum_{a,b}\pi(a)P(a,b)(f(a)-f(b))(g(a)-g(b))$, of order $m^3$ uniformly for $m<K\le(2m)^{10}$? This would give $\tau_1=O(m^3\log m)$ for all $K$ through Lemma~\ref{lem:restr}, which applies to the continuized chain after conditioning on the number of steps. The step that stops is the same as in Problem~1: our entropy decay uses the ordinary log-Sobolev inequality, which Theorem~\ref{thm:lsi} shows is too weak, and the trial function of Section~\ref{sec:lsi} gives no information on $\rho$, since its quotient $\Ent(f^2)/\cE_P(f,\log f^2)$ is not controlled by~\eqref{eq:quot}.
+
+3. The log-Sobolev constant at intermediate density. Is $B(K,m)\asymp m^3\log(K/m)$ uniformly for $2m\le K\le1025m^3$? (For $K\le C_0m$ this follows from $B\ge2\trel$ (apply the log-Sobolev inequality to $1+\varepsilon g$ and let $\varepsilon\to0$), Theorem~\ref{thm:relax}(c) and the upper bound below; the open range is $K/m\to\infty$, $K=O(m^3)$.) The upper bound of Proposition~\ref{prop:finite} has this form for every $K\ge2m$. The lower bound stops at the condition $s\ge1024$ in Section~\ref{sec:lsi}: the trial function needs intervals with about $s\,a_j^2$ sites each so that the collision probability $2(k+1)/(k(s-1))$ is small, and this forces $K\gtrsim m^3$.
+
+4. The relaxation constant at low density. By Theorem~\ref{thm:relax}(a), $\trel(K,m)$ has a limit $\trel(\infty,m)$ as $K\to\infty$, and
+\[
+ \frac{m(m+1)(m+2)}{4\pi^2}\le\trel(\infty,m)\le\frac{m+1}{1-\cos(2\pi/(m+1))}.
+\]
+Does $m^{-3}\trel(\infty,m)$ converge as $m\to\infty$, and to what? Its limit points lie in $[1/(4\pi^2),1/(2\pi^2)]$. We do not know which bound is lossy. The comparison~\eqref{eq:comp} replaces the walk on the $(m+1)$ positions of $U$ by a uniform refresh; for $m\ge3$ it is exact only at $K=m+1$. In Proposition~\ref{prop:lower} the step $1-\cos u\le u^2/2$ costs a factor tending to $1$ as $m\to\infty$, since $u=2\pi D/K$ is of order $1/m$. The asymptotic question is therefore whether the single Fourier mode $F$ is asymptotically optimal. The data of Remark~\ref{rem:lower} show the lower bound off by a factor above $2$ at $m=3$, $K=40$.
+
+5. A matching lower bound for mixing. Is $t_{\rm mix}(1/4)\ge c\,m^3\log m$, and is there a cutoff? We only have $\tau_1\ge\tau_2\ge m(m+1)(m+2)/(4\pi^2)$. Wilson's method would need an eigenfunction, or an approximate one with controlled error, whose eigenvalue is close to $1-1/\trel$; Proposition~\ref{prop:lower} uses $F$ only as a test function, and for $K>m+1$ it is in general not an eigenfunction of $P$, because the donor distance $D$ is random (for $(K,m)=(6,4)$ and $(8,3)$ the component of $PF$ orthogonal to $F$ has norm $0.036\|F\|$ and $0.067\|F\|$, computed by \code{code/check_spectra.py}, output in \code{data/spectra_run.log}; for $m\le2$ it is an eigenfunction). For the symmetric exclusion process on the cycle, where the corresponding function is an eigenfunction, Lacoin~\cite[Theorem~1.1]{Lac17} proves cutoff at time $(8\pi^2)^{-1}N^2\log k$.
+
+A search of arXiv, Crossref, OpenAlex and the web on 8 December 2026 (for the model description, for ``Aldous'' with ``Fill'' and ``circle'', and for works citing~\cite{CM97}) found no work on Problems 1 to 5 for this chain and no treatment of the chain after~\cite{CM97}.
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs of Remarks~\ref{rem:rep}, \ref{rem:mono}, \ref{rem:lower}, \ref{rem:coupling}, \ref{rem:avg} and~\ref{rem:lsi}, which check the identities, spectra, couplings and constants on small cases, are in the directory \code{code/} that accompanies this paper, and their output is in \code{data/}. They use Python~3 with NumPy and run in a few minutes on two threads.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorems~\ref{thm:relax}, \ref{thm:mix} and~\ref{thm:lsi}, Corollary~\ref{cor:AF} and their proofs were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text and the programs of the remarks. No proof assistant was used. The model and the questions are due to Aldous and Fill~\cite{AF}, the earlier polynomial bound to Cu\'ellar Montoya~\cite{CM97}, the log-Sobolev inequality for the Bernoulli--Laplace model to Lee and Yau~\cite{LY98}, and the log-Sobolev inequality for the simple exclusion process to Yau~\cite{Yau97}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{AF}
+D.~Aldous and J.~A.~Fill,
+\emph{Reversible Markov Chains and Random Walks on Graphs},
+unfinished monograph, 2002, recompiled 2014. Chapter~4 (draft of October~11, 1994) and Chapter~14, ``Interacting particles on finite graphs'' (draft of March~10, 1994), Example~14.32 (numbering of the recompiled version).
+\url{https://www.stat.berkeley.edu/~aldous/RWG/book.html}
+
+\bibitem{BHT25}
+A.~Ben-Hamou and P.~Tarrago,
+\emph{Universality of cutoff for independent random walks on the circle conditioned not to intersect},
+preprint, 2025, arXiv:2512.24307.
+
+\bibitem{CLL20}
+P.~Caputo, C.~Labb\'e and H.~Lacoin,
+\emph{Mixing time of the adjacent walk on the simplex},
+Ann.\ Probab.\ \textbf{48} (2020), no.~5, 2449--2493. \url{https://doi.org/10.1214/20-AOP1428}
+
+\bibitem{CM97}
+L.~Cu\'ellar Montoya,
+\emph{A rapidly mixing stochastic system of finite interacting particles on the circle},
+Stochastic Process.\ Appl.\ \textbf{67} (1997), no.~1, 69--99. \url{https://doi.org/10.1016/S0304-4149(97)00004-5}
+
+\bibitem{DSC96}
+P.~Diaconis and L.~Saloff-Coste,
+\emph{Logarithmic Sobolev inequalities for finite Markov chains},
+Ann.\ Appl.\ Probab.\ \textbf{6} (1996), no.~3, 695--750. \url{https://doi.org/10.1214/aoap/1034968224}
+
+\bibitem{DS87}
+P.~Diaconis and M.~Shahshahani,
+\emph{Time to reach stationarity in the Bernoulli--Laplace diffusion model},
+SIAM J.\ Math.\ Anal.\ \textbf{18} (1987), no.~1, 208--218. \url{https://doi.org/10.1137/0518016}
+
+\bibitem{Lac17}
+H.~Lacoin,
+\emph{The simple exclusion process on the circle has a diffusive cutoff window},
+Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{53} (2017), no.~3, 1402--1437. \url{https://doi.org/10.1214/16-AIHP759}; arXiv:1401.7296.
+
+\bibitem{Lac16}
+H.~Lacoin,
+\emph{The cutoff profile for the simple exclusion process on the circle},
+Ann.\ Probab.\ \textbf{44} (2016), no.~5, 3399--3430. \url{https://doi.org/10.1214/15-AOP1053}
+
+\bibitem{LY98}
+T.-Y.~Lee and H.-T.~Yau,
+\emph{Logarithmic Sobolev inequality for some models of random walks},
+Ann.\ Probab.\ \textbf{26} (1998), no.~4, 1855--1873. \url{https://doi.org/10.1214/aop/1022855885}
+
+\bibitem{RW05}
+D.~Randall and P.~Winkler,
+\emph{Mixing points on a circle},
+in: Approximation, Randomization and Combinatorial Optimization. Algorithms and Techniques (APPROX/RANDOM 2005), Lecture Notes in Comput.\ Sci.\ \textbf{3624}, Springer, Berlin, 2005, 426--435. \url{https://doi.org/10.1007/11538462_36}
+
+\bibitem{Sal21}
+J.~Salez,
+\emph{A sharp log-Sobolev inequality for the multislice},
+Ann.\ H.\ Lebesgue \textbf{4} (2021), 1143--1161. \url{https://doi.org/10.5802/ahl.99}; arXiv:2004.05833v1.
+
+\bibitem{SS26}
+D.~Schmid and A.~Sly,
+\emph{Mixing times for the TASEP on the circle},
+Probab.\ Theory Related Fields \textbf{194} (2026), no.~3--4, 1161--1233. \url{https://doi.org/10.1007/s00440-026-01466-0}
+
+\bibitem{Smi14}
+A.~Smith,
+\emph{A Gibbs sampler on the $n$-simplex},
+Ann.\ Appl.\ Probab.\ \textbf{24} (2014), no.~1, 114--130. \url{https://doi.org/10.1214/12-AAP916}
+
+\bibitem{Yau97}
+H.-T.~Yau,
+\emph{Logarithmic Sobolev inequality for generalized simple exclusion processes},
+Probab.\ Theory Related Fields \textbf{109} (1997), no.~4, 507--538. \url{https://doi.org/10.1007/s004400050140}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
